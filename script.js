@@ -292,26 +292,33 @@ const stickersEl = $('#stickers');
 const STK_SLOTS = [
   { c: 'top l', rot: -11 }, { c: 'top r', rot: 9 }, { c: 'bc', rot: -4 }, { c: 'side sl', rot: -8 }, { c: 'side sr', rot: 10 }
 ];
+function addSticker(parent, n, cls, rot, delay) {
+  const img = document.createElement('img');
+  img.className = 'stk ' + cls;
+  img.src = 'assets/stickers/s' + n + '.png';
+  img.alt = ''; img.draggable = false;
+  img.style.setProperty('--r', (rot + (Math.random() * 6 - 3)).toFixed(1) + 'deg');
+  img.style.setProperty('--d', delay + 's');
+  img.style.setProperty('--fl', (3 + Math.random() * 2).toFixed(1) + 's');
+  img.addEventListener('click', e => {
+    e.stopPropagation();
+    img.classList.remove('boing'); void img.offsetWidth; img.classList.add('boing');
+    sfx('pop', 1);
+    const r = img.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, 12, { spread: 1.4, power: 5 });
+  });
+  parent.appendChild(img);
+}
+// stiker di halaman pembuka dan layar kotak
+[['#stkIntro', [[1, 'in1', -10], [5, 'in2', 9], [8, 'in3', -6], [3, 'in4', 8], [6, 'in5 side', -8], [9, 'in6 side', 10]]],
+ ['#stkGift', [[2, 'gf1', -9], [7, 'gf2', 10], [4, 'gf3', -7], [10, 'gf4', 8]]]
+].forEach(([sel, list]) => list.forEach(([n, cls, rot], k) => addSticker($(sel), n, cls, rot, 0.2 + k * 0.12)));
 function renderStickers(i, stampCount) {
   stickersEl.innerHTML = '';
   const offs = [0, 3, 5, 7, 9];
   STK_SLOTS.forEach((sl, k) => {
     if (sl.c === 'bc' && stampCount > 1) return;      // jangan tabrakan dengan 2 stempel
-    const img = document.createElement('img');
-    img.className = 'stk ' + sl.c;
-    img.src = 'assets/stickers/s' + (((i * 2 + offs[k]) % 10) + 1) + '.png';
-    img.alt = ''; img.draggable = false;
-    img.style.setProperty('--r', (sl.rot + (Math.random() * 6 - 3)).toFixed(1) + 'deg');
-    img.style.setProperty('--d', (0.25 + k * 0.12) + 's');
-    img.style.setProperty('--fl', (3 + Math.random() * 2).toFixed(1) + 's');
-    img.addEventListener('click', e => {
-      e.stopPropagation();
-      img.classList.remove('boing'); void img.offsetWidth; img.classList.add('boing');
-      sfx('pop', 1);
-      const r = img.getBoundingClientRect();
-      burst(r.left + r.width / 2, r.top + r.height / 2, 12, { spread: 1.4, power: 5 });
-    });
-    stickersEl.appendChild(img);
+    addSticker(stickersEl, ((i * 2 + offs[k]) % 10) + 1, sl.c, sl.rot, 0.25 + k * 0.12);
   });
 }
 function startLetter() { showMessage(0, false, true); }
@@ -353,6 +360,7 @@ box.addEventListener('click', async () => {
   box.classList.add('shake');
   await wait(560);
   box.classList.remove('shake'); box.classList.add('opened'); sfx('box');
+  document.querySelectorAll('#stkGift .stk').forEach((el, k) => setTimeout(() => { el.classList.remove('boing'); void el.offsetWidth; el.classList.add('boing'); }, k * 90));
   const r = box.getBoundingClientRect();
   const mx = r.left + r.width * 0.5, my = r.top + r.height * 0.42;
   burst(mx, my, 110, { spread: 1, power: 13, up: true });

@@ -274,3 +274,27 @@ body{
 .stk.boing{animation:boing .5s cubic-bezier(.3,1.8,.5,1) both,stkfloat var(--fl,4s) ease-in-out .5s infinite alternate}
 @keyframes boing{0%{transform:rotate(var(--r)) scale(1)}30%{transform:rotate(calc(var(--r) - 14deg)) scale(1.25,.8)}60%{transform:rotate(calc(var(--r) + 12deg)) scale(.9,1.2)}100%{transform:rotate(var(--r)) scale(1)}}
 .note.out .stk{animation:none}
+
+/* stiker halaman pembuka & kotak */
+.intro-wrap{position:relative}
+.intro-wrap .stickers{z-index:0}
+.intro-wrap>*:not(.stickers){position:relative;z-index:1}
+.stk.in1{top:-92px;left:0}
+.stk.in2{top:-80px;right:-2px}
+.stk.in3{bottom:-112px;left:-4px}
+.stk.in4{bottom:-100px;right:0}
+.stk.in5,.stk.in6{display:none;--sz:clamp(110px,11vw,160px);top:30%}
+.stk.in5{right:calc(100% + 18px)}
+.stk.in6{left:calc(100% + 18px)}
+@media (min-width:860px){.stk.in5,.stk.in6{display:block}}
+@media (max-height:600px){.stk.in1,.stk.in2,.stk.in3,.stk.in4{display:none}}
+.box-stage{position:relative;flex:none;display:flex;justify-content:center}
+.box-stage .stickers{z-index:4}
+.stk.gf1{left:-16%;top:6%}
+.stk.gf2{right:-18%;top:24%}
+.stk.gf3{left:-12%;bottom:6%}
+.stk.gf4{right:-14%;bottom:0}
+@media (max-height:560px){.stk.gf1,.stk.gf3{left:-30%}.stk.gf2,.stk.gf4{right:-30%}.stk.gf3,.stk.gf4{display:none}}
+@media (min-width:860px){
+  .stk.gf1{left:-46%}.stk.gf2{right:-48%}.stk.gf3{left:-38%}.stk.gf4{right:-40%}
+}
