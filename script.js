@@ -188,7 +188,7 @@ function musicStop(sec = 2) {
   setTimeout(() => { if (level === 0) bgm.pause(); }, sec * 1000 + 100);
 }
 // makin dekat ke akhir surat, makin kecil
-function volForIndex(i) { return total > 1 ? BASE_VOL * (1 - 0.88 * i / (total - 1)) : BASE_VOL; }
+function volForIndex(i) { return total > 1 ? BASE_VOL * (1 - 0.65 * i / (total - 1)) : BASE_VOL; }
 btnMusic.addEventListener('click', () => {
   userMuted = !userMuted; if (sfxGain) sfxGain.gain.value = 1; store.set('mute', userMuted ? '1' : '0'); paintMusicBtn(); ramp(0.3);
   if (!userMuted && bgm.paused && level > 0) bgm.play().catch(() => {});
@@ -240,7 +240,6 @@ function finishTyping() {
   const m = CONFIG.messages[idx];
   typedEl.textContent = m.t; restEl.textContent = '';
   typing = false; lastFinish = Date.now(); note.classList.add('done');
-  if (idx === total - 1) setLevel(0, 6);   // di kalimat terakhir, musik memudar sampai hilang
   btnNext.classList.remove('typing'); btnNext.classList.add('ready');
   btnNextLabel.textContent = idx === total - 1 ? 'Buka kejutan' : 'Lanjut';
   if (autoToggle.checked) { btnNext.classList.remove('ready'); scheduleAuto(); }
@@ -340,7 +339,7 @@ const box = $('#box');
 let opened = false;
 function goGift() {
   if (screens.gift.classList.contains('active')) return;
-  cancelAuto(); clearTimeout(typeTimer); musicStop(1.5);
+  cancelAuto(); clearTimeout(typeTimer);
   resetGift(); show('gift');
 }
 function resetGift() {
@@ -354,7 +353,7 @@ box.addEventListener('click', async () => {
   screens.gift.classList.add('opening');
   box.classList.add('shake');
   await wait(560);
-  box.classList.remove('shake'); box.classList.add('opened'); sfx('box');
+  box.classList.remove('shake'); box.classList.add('opened'); sfx('box'); setLevel(BASE_VOL, 2.5);   // musik naik lagi dan terus berlanjut
   const r = box.getBoundingClientRect();
   const mx = r.left + r.width * 0.5, my = r.top + r.height * 0.42;
   burst(mx, my, 110, { spread: 1, power: 13, up: true });
