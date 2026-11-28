@@ -253,3 +253,24 @@ body{
   box-shadow:0 6px 12px rgba(50,25,5,.35);}
 .face.b{transform:rotateY(180deg)}
 .face img{width:100%;height:100%;object-fit:cover;display:block;background:#d9cdb5}
+
+/* ---------- stiker lucu ---------- */
+.stickers{position:absolute;inset:0;pointer-events:none;z-index:5}
+.stk{--r:0deg;--sz:clamp(66px,21vw,112px);position:absolute;width:var(--sz);height:auto;pointer-events:auto;cursor:pointer;
+  transform:rotate(var(--r));-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 5px 6px rgba(50,25,5,.4));
+  animation:stkin .55s cubic-bezier(.2,1.7,.4,1) var(--d,.3s) both, stkfloat var(--fl,4s) ease-in-out calc(var(--d,.3s) + .6s) infinite alternate}
+.stk.top{bottom:calc(100% - 16px)}
+.stk.top.l{left:9%}
+.stk.top.r{right:9%}
+.stk.bc{top:calc(100% - 4px);left:50%;margin-left:calc(var(--sz) / -2)}
+.stk.side{display:none;--sz:clamp(96px,10vw,150px);top:34%}
+.stk.sl{right:calc(100% + 14px)}
+.stk.sr{left:calc(100% + 14px)}
+@media (min-width:860px){.stk.side{display:block}}
+@media (max-height:560px){.stk.top,.stk.bc{display:none}}
+@keyframes stkin{from{opacity:0;transform:rotate(var(--r)) scale(.2) translateY(30px)}to{opacity:1;transform:rotate(var(--r)) scale(1)}}
+@keyframes stkfloat{from{translate:0 0}to{translate:0 -6px}}
+.stk.boing{animation:boing .5s cubic-bezier(.3,1.8,.5,1) both,stkfloat var(--fl,4s) ease-in-out .5s infinite alternate}
+@keyframes boing{0%{transform:rotate(var(--r)) scale(1)}30%{transform:rotate(calc(var(--r) - 14deg)) scale(1.25,.8)}60%{transform:rotate(calc(var(--r) + 12deg)) scale(.9,1.2)}100%{transform:rotate(var(--r)) scale(1)}}
+.note.out .stk{animation:none}

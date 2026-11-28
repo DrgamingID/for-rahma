@@ -276,6 +276,7 @@ async function showMessage(i, instant = false, fresh = false) {
     el.style.setProperty('--d', (0.15 + k * 0.45) + 's');
     el.textContent = txt; stampsEl.appendChild(el);
   });
+  renderStickers(i, list.length);
   typedEl.textContent = ''; restEl.textContent = m.t;
   btnPrev.disabled = i === 0;
   btnNext.classList.remove('ready'); btnNext.classList.add('typing');
@@ -285,6 +286,33 @@ async function showMessage(i, instant = false, fresh = false) {
   typing = true; busy = false;
   if (instant) { finishTyping(); return; }
   typeTimer = setTimeout(() => typeLoop(1), 450);
+}
+/* stiker lucu di sekitar surat: tiap kartu beda susunan */
+const stickersEl = $('#stickers');
+const STK_SLOTS = [
+  { c: 'top l', rot: -11 }, { c: 'top r', rot: 9 }, { c: 'bc', rot: -4 }, { c: 'side sl', rot: -8 }, { c: 'side sr', rot: 10 }
+];
+function renderStickers(i, stampCount) {
+  stickersEl.innerHTML = '';
+  const offs = [0, 3, 5, 7, 9];
+  STK_SLOTS.forEach((sl, k) => {
+    if (sl.c === 'bc' && stampCount > 1) return;      // jangan tabrakan dengan 2 stempel
+    const img = document.createElement('img');
+    img.className = 'stk ' + sl.c;
+    img.src = 'assets/stickers/s' + (((i * 2 + offs[k]) % 10) + 1) + '.png';
+    img.alt = ''; img.draggable = false;
+    img.style.setProperty('--r', (sl.rot + (Math.random() * 6 - 3)).toFixed(1) + 'deg');
+    img.style.setProperty('--d', (0.25 + k * 0.12) + 's');
+    img.style.setProperty('--fl', (3 + Math.random() * 2).toFixed(1) + 's');
+    img.addEventListener('click', e => {
+      e.stopPropagation();
+      img.classList.remove('boing'); void img.offsetWidth; img.classList.add('boing');
+      sfx('pop', 1);
+      const r = img.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2, 12, { spread: 1.4, power: 5 });
+    });
+    stickersEl.appendChild(img);
+  });
 }
 function startLetter() { showMessage(0, false, true); }
 function next() {
