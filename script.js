@@ -290,6 +290,7 @@ async function showMessage(i, instant = false, fresh = false) {
 /* stiker lucu di sekitar surat: tiap kartu beda susunan */
 const stickersEl = $('#stickers');
 function addSticker(parent, n, cls, rot, delay) {
+  if (!parent) return;
   const img = document.createElement('img');
   img.className = 'stk ' + cls;
   img.src = 'assets/stickers/s' + n + '.png';
