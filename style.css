@@ -290,11 +290,3 @@ body{
 @media (max-height:600px){.stk.in1,.stk.in2,.stk.in3,.stk.in4{display:none}}
 .box-stage{position:relative;flex:none;display:flex;justify-content:center}
 .box-stage .stickers{z-index:4}
-.stk.gf1{left:-16%;top:6%}
-.stk.gf2{right:-18%;top:24%}
-.stk.gf3{left:-12%;bottom:6%}
-.stk.gf4{right:-14%;bottom:0}
-@media (max-height:560px){.stk.gf1,.stk.gf3{left:-30%}.stk.gf2,.stk.gf4{right:-30%}.stk.gf3,.stk.gf4{display:none}}
-@media (min-width:860px){
-  .stk.gf1{left:-46%}.stk.gf2{right:-48%}.stk.gf3{left:-38%}.stk.gf4{right:-40%}
-}

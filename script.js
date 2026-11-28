@@ -276,7 +276,7 @@ async function showMessage(i, instant = false, fresh = false) {
     el.style.setProperty('--d', (0.15 + k * 0.45) + 's');
     el.textContent = txt; stampsEl.appendChild(el);
   });
-  renderStickers(i, list.length);
+  renderStickers(i);
   typedEl.textContent = ''; restEl.textContent = m.t;
   btnPrev.disabled = i === 0;
   btnNext.classList.remove('ready'); btnNext.classList.add('typing');
@@ -289,9 +289,6 @@ async function showMessage(i, instant = false, fresh = false) {
 }
 /* stiker lucu di sekitar surat: tiap kartu beda susunan */
 const stickersEl = $('#stickers');
-const STK_SLOTS = [
-  { c: 'top l', rot: -11 }, { c: 'top r', rot: 9 }, { c: 'bc', rot: -4 }, { c: 'side sl', rot: -8 }, { c: 'side sr', rot: 10 }
-];
 function addSticker(parent, n, cls, rot, delay) {
   const img = document.createElement('img');
   img.className = 'stk ' + cls;
@@ -310,16 +307,13 @@ function addSticker(parent, n, cls, rot, delay) {
   parent.appendChild(img);
 }
 // stiker di halaman pembuka dan layar kotak
-[['#stkIntro', [[1, 'in1', -10], [5, 'in2', 9], [8, 'in3', -6], [3, 'in4', 8], [6, 'in5 side', -8], [9, 'in6 side', 10]]],
- ['#stkGift', [[2, 'gf1', -9], [7, 'gf2', 10], [4, 'gf3', -7], [10, 'gf4', 8]]]
+[['#stkIntro', [[1, 'in1', -10], [5, 'in2', 9], [8, 'in3', -6], [3, 'in4', 8], [6, 'in5 side', -8], [9, 'in6 side', 10]]]
 ].forEach(([sel, list]) => list.forEach(([n, cls, rot], k) => addSticker($(sel), n, cls, rot, 0.2 + k * 0.12)));
-function renderStickers(i, stampCount) {
+function renderStickers(i) {
   stickersEl.innerHTML = '';
-  const offs = [0, 3, 5, 7, 9];
-  STK_SLOTS.forEach((sl, k) => {
-    if (sl.c === 'bc' && stampCount > 1) return;      // jangan tabrakan dengan 2 stempel
-    addSticker(stickersEl, ((i * 2 + offs[k]) % 10) + 1, sl.c, sl.rot, 0.25 + k * 0.12);
-  });
+  const left = i % 2 === 0;
+  addSticker(stickersEl, (i * 3) % 10 + 1, left ? 'top l' : 'top r', left ? -11 : 9, 0.25);
+  addSticker(stickersEl, (i * 3 + 5) % 10 + 1, left ? 'side sr' : 'side sl', left ? 10 : -8, 0.4);   // hanya tampil di layar lebar
 }
 function startLetter() { showMessage(0, false, true); }
 function next() {
@@ -360,7 +354,6 @@ box.addEventListener('click', async () => {
   box.classList.add('shake');
   await wait(560);
   box.classList.remove('shake'); box.classList.add('opened'); sfx('box');
-  document.querySelectorAll('#stkGift .stk').forEach((el, k) => setTimeout(() => { el.classList.remove('boing'); void el.offsetWidth; el.classList.add('boing'); }, k * 90));
   const r = box.getBoundingClientRect();
   const mx = r.left + r.width * 0.5, my = r.top + r.height * 0.42;
   burst(mx, my, 110, { spread: 1, power: 13, up: true });
